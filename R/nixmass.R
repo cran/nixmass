@@ -16,7 +16,7 @@ NULL
 
 #' Daily snow depth data for a northern alpine station
 #'
-#' Gapless daily snow depth observations for a winter season from 1.8. - 31.7. from a station situated in the northern earstern alps at an altitude of 600 m. For anonymization the years are intentionally set to 1900 - 1901.
+#' Gapless daily snow depth observations for a winter season from 1.8. - 31.7. from a station situated in the northern Eastern Alps at an altitude of 600 m. For anonymization the years are intentionally set to 1900 - 1901.
 
 #' This data series is free of gaps with a minimum of 0 and a maximum of 1.3 meters.
 #' It is intended to be used as is as input data for the package \code{\link{nixmass}}
@@ -63,9 +63,10 @@ NULL
 #'
 #' @details This function is a wrapper for the simulation of SWE with different models.
 #' The process based model \code{\link[=swe.delta.snow]{delta.snow}}
-#' can be chosen in its original formulation (Winkler et al. 20219) and with a dynamically
-#' increasing maximum bulk snow density (Schroeder et al., 2024). The \code{\link[=hs2swe]{hs2swe}}
-#' model is an alternative formulation of the same physical concept used in delta.snow (Magnusson, et al., 2025).
+#' can be chosen in its original formulation (Winkler et al., 2021) and with a dynamically
+#' increasing maximum bulk snow density (Schroeder et al., 2024; Werkgarner, 2026). The \code{\link[=hs2swe]{hs2swe}}
+#' model is an alternative formulation of the same physical concept used in delta.snow (Magnusson et al., 2025).
+#' For a detailed discussion of the differences between the delta.snow and HS2SWE models see Werkgarner (2026).
 #' Some empirical regression models can also be chosen:
 #' \code{\link[=swe.jo09]{Jonas},\link[=swe.pi16]{Pistocchi}, \link[=swe.st10]{Sturm}} and \link[=swe.gu19]{Guyennon}.
 #' For the `delta.snow` and `hs2swe` models and the ones of `Pistocchi` and `Guyennon`,
@@ -85,15 +86,15 @@ NULL
 #' @param model Defines model for SWE computation. Can be one, several or all of `delta.snow`,
 #' `delta.snow.dyn_rho_max`, `hs2swe`, `jo09`, `pi16`, `st10`, `gu19`. If no model is given,
 #' `delta.snow` will be taken.
-#' @param alt Must be given in meter if one of model is `jo09`. Ignored otherwise.
+#' @param alt Must be given in meters if one of model is `jo09`. Ignored otherwise.
 #' @param region.jo09 Must be given if one of model is `jo09`, ignored otherwise. This must be an integer number
 #' between 1 and 7 of the Swiss region where the station belongs to, according to Fig. 1 in the original reference.
 #' @param region.gu19 If model contains `gu19` this must be one of `italy`, `southwest`, `central` or `southeast` as described in the original reference.
-#' #' Ignored if model is not `gu19`.
+#' Ignored if model is not `gu19`.
 #' @param snowclass.st10 Must be given if one of model is `st10`. Must be one of the following character strings:
 #' `alpine`, `maritime`, `prairie`, `tundra`, `taiga` as outlined in the original reference.
 #' Ignored if model is not `st10`.
-#' @param layers Logical. Should parameters snow depth, swe and age be returned layerwise?.
+#' @param layers Logical. Should parameters snow depth, swe and age be returned layerwise?
 #' @param strict_mode Logical. If `TRUE`, the function checks if the data is strictly regular and
 #' if the snow depth series starts with zero.
 #' @param verbose Logical. Should additional information be given during runtime?
@@ -107,15 +108,19 @@ NULL
 #' @references
 #'     Guyennon, N., Valt, M., Salerno, F., Petrangeli, A., Romano, E. (2019) 'Estimating the snow water equivalent from snow depth measurements in the Italian Alps', Cold Regions Science and Technology. Elsevier, 167 (August), p. 102859. doi: 10.1016/j.coldregions.2019.102859.
 #' \cr\cr
-#' Jonas, T., Marty, C. and Magnusson, J. (2009) "Estimating the snow water equivalent from snow depth measurements in the Swiss Alps"", Journal of Hydrology, 378(1 - 2), pp. 161 - 167. doi: 10.1016/j.jhydrol.2009.09.021.
+#' Jonas, T., Marty, C. and Magnusson, J. (2009) "Estimating the snow water equivalent from snow depth measurements in the Swiss Alps", Journal of Hydrology, 378(1 - 2), pp. 161 - 167. doi: 10.1016/j.jhydrol.2009.09.021.
+#' \cr\cr
+#' Magnusson, J., Cluzet, B., Quéno, L., Mott, R., Oberrauch, M., Mazzotti, G., Marty, C., Jonas, T. (2025) "Evaluating methods to estimate the water equivalent of new snow from daily snow depth recordings", Cold Regions Science and Technology, 233, 104435. doi: 10.1016/j.coldregions.2025.104435.
 #' \cr\cr
 #' Pistocchi, A. (2016) "Simple estimation of snow density in an Alpine region", Journal of Hydrology: Regional Studies. Elsevier B.V., 6(Supplement C), pp. 82 - 89. doi: 10.1016/j.ejrh.2016.03.004.
 #' \cr\cr
+#' Schroeder, M. et al. (2024) "CONTINUOUS SNOW WATER EQUIVALENT MONITORING ON GLACIERS USING COSMIC RAY NEUTRON SENSOR TECHNOLOGY A CASE STUDY ON HINTEREISFERNER, AUSTRIA", Proceedings: International Snow Science Workshop 2024, Tromsø, Norway, 1107 - 1114
+#' \cr\cr
 #' Sturm, M. et al. (2010) "Estimating Snow Water Equivalent Using Snow Depth Data and Climate Classes", Journal of Hydrometeorology, 11(6), pp. 1380 - 1394. doi: 10.1175/2010JHM1202.1.
 #' \cr\cr
-#' Winkler, M., Schellander, H., and Gruber, S.: Snow water equivalents exclusively from snow depths and their temporal changes: the delta.snow model, Hydrol. Earth Syst. Sci., 25, 1165-1187, doi: 10.5194/hess-25-1165-2021, 2021.
+#' Werkgarner, J. (2026): Improving the delta.snow model, Master's Thesis, University of Innsbruck.
 #' \cr\cr
-#' Schroeder, M.et al. (2024) "CONTINUOUS SNOW WATER EQUIVALENT MONITORING ON GLACIERS USING COSMIC RAY NEUTRON SENSOR TECHNOLOGY A CASE STUDY ON HINTEREISFERNER, AUSTRIA", Proceedings: International Snow Science Workshop 2024, Tromsø, Norway, 1107 - 1114
+#' Winkler, M., Schellander, H., and Gruber, S. (2021): Snow water equivalents exclusively from snow depths and their temporal changes: the delta.snow model, Hydrol. Earth Syst. Sci., 25, 1165-1187, doi: 10.5194/hess-25-1165-2021.
 #
 #' @export
 #'
@@ -166,7 +171,9 @@ nixmass <- function(
   # }
 
   if (any(grepl("jo09", model))) {
-    if (missing(alt)) stop("Argument 'alt' is missing")
+    if (missing(alt)) {
+      stop("Argument 'alt' is missing")
+    }
     if (missing(region.jo09)) stop("Argument 'region.jo09' is missing")
   }
 
@@ -246,12 +253,14 @@ nixmass <- function(
 #' summary(n)
 #'
 summary.nixmass <- function(object, ...) {
-  if (!inherits(object, "nixmass"))
+  if (!inherits(object, "nixmass")) {
     stop("nixmass: Object must be of class 'nixmass'.")
+  }
 
   models <- names(object$swe)
-  if (length(models) == 0)
+  if (length(models) == 0) {
     stop("nixmass: Cannot print anything. No model was computed.")
+  }
 
   l <- lapply(object$swe, quantile, na.rm = T)
   lm <- lapply(object$swe, mean, na.rm = T)
@@ -285,11 +294,14 @@ summary.nixmass <- function(object, ...) {
 #' plot(nixmass(hsdata, model = "delta.snow.dyn_rho_max", layers = TRUE), density = TRUE)
 #'
 plot.nixmass <- function(x, title = NULL, density = FALSE, ...) {
-  if (!inherits(x, "nixmass"))
+  if (!inherits(x, "nixmass")) {
     stop("nixmass: Object must be of class 'nixmass'.")
+  }
 
   models <- names(x$swe)
-  if (length(models) == 0) stop("nixmass: Cannot plot. No model was computed.")
+  if (length(models) == 0) {
+    stop("nixmass: Cannot plot. No model was computed.")
+  }
 
   if (density) {
     if (length(models) > 1) {
@@ -461,7 +473,7 @@ plot.nixmass <- function(x, title = NULL, density = FALSE, ...) {
         y = "Snowdepth (cm)",
         fill = paste0("Density (kgm-3)\n", m)
       ) +
-      theme_bw() %+%
+      theme_bw() +
         theme(legend.position.inside = c(0.2, 0.65))
     return(p)
   }
